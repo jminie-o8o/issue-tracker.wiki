@@ -1,4 +1,6 @@
 # 이슈트래커 API 명세 초안
+인용문 처리 해 놓은 부분들은 안드로이드 분들께서 한번 확인해 주시면 감사하겠습니다!
+
 
 ## 1. 이슈 관련 기능
 
@@ -96,9 +98,6 @@ POST `/issues`
 ### 이슈 수정하기
 
 PATCH `/issues/{issueId}`
-
-> *이슈 open과 close를 이슈의 내용 수정과는 별개의 태스크로 관리한다면, 이 경우 REST API 경로를 어떻게 설계해야 할까?*
-> 
 - request
 
 ```json
@@ -194,9 +193,6 @@ POST `/labels`
 ## 3. 마일스톤 관련 기능
 
 ### 마일스톤 목록 보기
-
-> *DB에는 issues로 FK를 담아 두어야 issue의 open/close 상태가 마일스톤 요청 시 동기화됨.*
-> 
 
 GET `/milestones`
 
