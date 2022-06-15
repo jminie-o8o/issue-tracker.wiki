@@ -134,7 +134,7 @@ DELETE `/issues/{issueId}`
 }
 ```
 
-### (이슈 내에서) 사용하는 이미지 업로드
+### 이미지 업로드
 
 POST `/images`
 
