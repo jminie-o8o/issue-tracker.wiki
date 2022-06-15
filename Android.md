@@ -118,3 +118,8 @@ Delete - delete<WHAT>
 ```
 예시 : UserData, UserRepository, UserDataSource
 ```
+
+# 6. 앱 플로우 
+
+![Untitled-2022-06-13-1733](https://user-images.githubusercontent.com/79504043/173786256-726d20a7-d34e-4646-a320-1634c14f1452.png)
+
