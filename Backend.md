@@ -43,7 +43,7 @@ GET `/issues`
 
 GET `/issues?title=”제목"`
 
-- 디비 쌩으로 검색
+- 이슈 목록 보기와 response 동일
 
 ### 이슈 상세 정보 보기
 
