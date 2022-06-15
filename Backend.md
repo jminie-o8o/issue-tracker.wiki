@@ -34,8 +34,8 @@ GET `/issues`
 	],
 		"title": "위키 수정하기",
 		"description": "API 관련 위키 수정.",
-		"isOpened": true,
-	},
+		"isOpened": true
+	}
 ]
 ```
 
