@@ -1,6 +1,6 @@
-# 이슈트래커 API 명세 초안
-인용문 처리 해 놓은 부분들은 안드로이드 분들께서 한번 확인해 주시면 감사하겠습니다!
+# 이슈트래커 API 명세
 
+인용문 처리 해 놓은 부분들은 안드로이드 분들께서 한번 확인해 주시면 감사하겠습니다!
 
 ## 1. 이슈 관련 기능
 
@@ -8,35 +8,31 @@
 
 GET `/issues`
 
-> *안드로이드 분들이 작성해 주신 플로우 화면 참고해서, 이슈 목록에서 필요해 보이는 정보들을 우선 넣었습니다. 추가하거나 뺄 데이터 있으면 말씀해 주세요!*
+> 안드로이드 분들이 작성해 주신 플로우 화면 참고해서, 이슈 목록에서 필요해 보이는 정보들을 우선 넣었습니다. 추가하거나 뺄 데이터 있으면 말씀해 주세요!
 > 
 
 ```json
 [
 	{
 		"issueId": 1,
-		"mileStoneId": 2,
-		"labels": 
-	[ 
-		{"labelId": 1, "labelName": "Feature", "labelColor": "0xFFFFFF"},
-		{"labelId": 2, "labelName": "Fix", "labelColor": "0xFFB3C0"}
-	],
+		"mileStoneTitle": "마일스톤1",
+		"label":
+			{"labelId": 1, "name": "Feature", "backgroundColor": "0xFFFFFF", "letterColor": "0x000000"},
 		"title": "API 명세 작성하기",
 		"description": "API 명세를 작성합니다.",
-		"isOpened": false,
+		"isOpened": false
 	},
 	{
 		"issueId": 2,
-		"mileStoneId": 3,
-		"labelId":
-	[
-		{"labelId": 2, "labelName": "Fix", "labelColor": "0xFFB3C0"}
-	],
+		"mileStoneTitle": "마일스톤1",
+		"label":
+			{"labelId": 1, "labelName": "Feature", "labelColor": "0xFFFFFF"},
 		"title": "위키 수정하기",
 		"description": "API 관련 위키 수정.",
 		"isOpened": true
 	}
 ]
+
 ```
 
 ### 이슈 검색하기
@@ -54,19 +50,19 @@ GET `/issues/{issueId}`
 ```json
 {
 	"issueId": 1,
-	"mileStoneId": 2,
-	"labels": 
-	[ 
-		{"labelId": 1, "labelName": "Feature", "labelColor": "0xFFFFFF"},
-		{"labelId": 2, "labelName": "Fix", "labelColor": "0xFFB3C0"}
-	],
-	"arthorId": 1521,
-	"assigneeId": [ 1521, 402, 2506 ],
+	"mileStone": 
+		{"milestoneId": 1, "name": "마일스톤1"},
+	"label":
+		{"labelId": 1, "name": "Feature", "backgroundColor": "0xFFFFFF", "letterColor": "0x000000"},
+	"author": 1521,
+	"assigneeId": 402,
 	"title": "API 명세 작성하기",
 	"description": "API 명세를 작성합니다.",
 	"isOpened": true,
 	"createdAt": "2022-06-13T15:55:24",
+	"modifiedAt": "2022-06-13T15:55:24"
 }
+
 ```
 
 ### 이슈 추가하기
@@ -78,38 +74,42 @@ POST `/issues`
 ```json
 {
 	"mileStoneId": 2,
-	"labelId": [ 1, 3, 4 ],
-	"arthorId": 1521,
-	"assigneeId": [ 1521, 402, 2506 ],
+	"labelId": 1,
+	"authorId": 1521,
+	"assigneeId": 2506,
 	"title": "API 명세 작성하기",
 	"description": "API 명세를 작성합니다.",
 	"isOpened": true,
 }
+
 ```
 
 - response (status code가 200일 경우)
 
-```json
+```
 {
 	"issueId": 3
 }
+
 ```
 
 ### 이슈 수정하기
 
 PATCH `/issues/{issueId}`
+
 - request
 
 ```json
 {
 	"mileStoneId": 2,
-	"labelId": [ 1, 3, 4 ],
-	"arthorId": 1521,
-	"assigneeId": [ 1521, 402, 2506 ],
+	"labelId": 2,
+	"authorId": 1521,
+	"assigneeId": 402,
 	"title": "API 명세 작성하기",
 	"description": "API 명세를 작성합니다.",
 	"isOpened": true,
 }
+
 ```
 
 - response (status code가 200일 경우)
@@ -119,6 +119,7 @@ PATCH `/issues/{issueId}`
 	"statusCode": 200,
 	"message": "요청이 완료되었습니다."
 }
+
 ```
 
 ### 이슈 삭제하기
@@ -127,7 +128,94 @@ DELETE `/issues/{issueId}`
 
 - response
 
+```
+{
+	"statusCode": 200,
+	"message": "요청이 완료되었습니다."
+}
+
+```
+
+### 댓글 보기
+
+GET `/issues/{issueId}/comments`
+
+- response
+
 ```json
+[
+	{
+		"commentId": 1,
+		"authorName": "Josh",
+		"authorProfileImageUrl": "https://s3.ap-northeast-2.amazonaws.com/mybucket/image.jpg",
+		"content": "댓글 내용입니다.",
+		"createdAt": "2022-06-13T15:55:24",
+		"modifiedAt": "2022-06-13T15:55:24"
+
+	},
+	{
+		"commentId": 2,
+		"authorName": "Ivy",
+		"authorProfileImageUrl": "https://s3.ap-northeast-2.amazonaws.com/mybucket/image.jpg",
+		"content": "댓글 내용입니다.",
+		"createdAt": "2022-06-13T15:55:24",
+		"modifiedAt": "2022-06-13T15:55:24"
+	}
+]
+```
+
+### 댓글 추가
+
+POST `/issues/{issueId}/comments`
+
+- request
+
+```json
+[
+	{
+		"userId": 142,
+		"content": "쓸 댓글 내용",
+	}
+]
+```
+
+- response (응답코드 200일 경우)
+
+```json
+{
+	"commentId": 142
+}
+```
+
+### 댓글 수정
+
+PATCH `/issues/{issueId}/comments/{commentId}`
+
+- request
+    
+    ```json
+    	{
+    		"userId": 142,
+    		"content": "쓸 댓글 내용",
+    	}
+    ```
+    
+- response (응답코드 200일 경우)
+
+```
+{
+	"statusCode": 200,
+	"message": "요청이 완료되었습니다."
+}
+```
+
+### 댓글 삭제
+
+DELETE `/issues/{issueId}/comments/{commentId}`
+
+- response (응답코드 200일 경우)
+
+```
 {
 	"statusCode": 200,
 	"message": "요청이 완료되었습니다."
@@ -138,9 +226,11 @@ DELETE `/issues/{issueId}`
 
 POST `/images`
 
+유저 프로필 이미지와 이슈 내에서 사용하는 이미지 업로드 기능입니다.
+
 - request
     
-    > *HTTP의 multipart를 이용해 form-data로 파일을 보내야 합니다. 저도 파일 업로드를 제대로 해본 적은 없어서, 공부 후에 더 자세히 말씀드릴게요! 아래는 안드로이드에서 서버에 파일 데이터를 보내는 방법에 관한 자료입니다.*
+    > HTTP의 multipart를 이용해 form-data로 파일을 보내야 합니다. 저도 파일 업로드를 제대로 해본 적은 없어서, 공부 후에 더 자세히 말씀드릴게요! 아래는 안드로이드에서 서버에 파일 데이터를 보내는 방법에 관한 자료입니다.
     > 
     > - [안드로이드에서 서버에 form-data로 파일 보내기](https://gaybee.tistory.com/42)
 - response
@@ -150,6 +240,7 @@ POST `/images`
     	"imageId": 12,
     	"imageUrl": "https://s3.ap-northeast-2.amazonaws.com/mybucket/image.jpg"
     }
+    
     ```
     
 
@@ -160,12 +251,22 @@ POST `/images`
 GET `/labels`
 
 ```json
-{
-	"labelId": 12,
-	"name": "Feature"
-	"description": "새로운 기능 추가",
-	"backgroundColor": "0xFFFFFF"
-}
+[
+	{
+		"labelId": 12,
+		"name": "Feature"
+		"description": "새로운 기능 추가",
+		"backgroundColor": "0xFFFFFF"
+		"letterColor": "0x000000"
+	},
+	{
+		"labelId": 11,
+		"name": "Fix"
+		"description": "버그 수정",
+		"backgroundColor": "0xFFFFFF"
+		"letterColor": "0x000000"
+	}
+]
 ```
 
 ### 레이블 추가
@@ -179,15 +280,18 @@ POST `/labels`
 	"name": "Feature"
 	"description": "새로운 기능 추가",
 	"backgroundColor": "0xFFFFFF"
+	"letterColor": "0x000000"
 }
+
 ```
 
 - response (status code 200일 경우)
 
-```json
+```
 {
 	"labelId": 124
 }
+
 ```
 
 ## 3. 마일스톤 관련 기능
@@ -200,7 +304,6 @@ GET `/milestones`
 [
 	{
 		"milestoneId": 123,
-		"arthorId": 1542,
 		"title": "마일스톤 123",
 		"description": "123번째 마일스톤입니다."
 		"dueDate": "2022-06-13",
@@ -216,6 +319,7 @@ GET `/milestones`
 		"closedIssuesCount": 0,
 	}
 ]
+
 ```
 
 ### 마일스톤 상세 보기
@@ -239,7 +343,10 @@ GET `/milestones/{milestoneId}`
 	[
 		{"issueId": 3, "title": "자기소개 하기"},
 	],
+	"createdAt": "2022-06-13T15:55:24",
+		"modifiedAt": "2022-06-13T15:55:24"
 }
+
 ```
 
 ### 마일스톤 수정
@@ -250,29 +357,21 @@ PATCH `/milestones/{milestoneId}`
 
 ```json
 {
-	"milestoneId": 123,
 	"title": "마일스톤 1",
 	"description": "마일스톤입니다."
 	"dueDate": "2022-06-13",
-	"openedIssues":
-	[
-		{"issueId": 1, "title": "API 명세 작성"},
-		{"issueId": 2, "title": "맛있는 밥 먹기"}
-	],
-	"closedIssues":
-	[
-		{"issueId": 3, "title": "자기소개 하기"}
-	],
 }
+
 ```
 
 - response
 
-```json
+```
 {
 	"statusCode": 200,
 	"message": "요청이 완료되었습니다."
 }
+
 ```
 
 ### 마일스톤 삭제
@@ -281,9 +380,10 @@ DELETE `/milestones/{milestoneId}`
 
 - response
 
-```json
+```
 {
 	"statusCode": 200,
 	"message": "요청이 완료되었습니다."
 }
+
 ```
