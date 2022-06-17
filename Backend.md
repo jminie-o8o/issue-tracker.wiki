@@ -79,7 +79,6 @@ POST `/issues`
 	"assigneeId": 2506,
 	"title": "API 명세 작성하기",
 	"description": "API 명세를 작성합니다.",
-	"isOpened": true,
 }
 
 ```
