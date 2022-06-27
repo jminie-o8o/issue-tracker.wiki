@@ -98,13 +98,6 @@ POST `/issues`
 
 PATCH `/issues/{issueId}`
 
-<안드>
-
-- 이슈 내용 수정과
-- 이슈 열림 / 닫기
-
-로 나누도록!
-
 - request
 
 ```json
