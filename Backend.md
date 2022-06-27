@@ -38,7 +38,7 @@ GET `/issues`
 
 ### 이슈 검색하기
 
-GET `/issues?title=”제목"`
+GET `/issues?title=제목`
 
 - 이슈 목록 보기와 response 동일
 
