@@ -9,10 +9,10 @@ POST `/login/oauth`
 ```json
 {
 	"authCode": "fjelifjwelfijweilfwjfliwejflei",
-	"oauthClientName": "kakao"
+	"oauthClientName": "KAKAO"
 }
 ```
-
+oautchClientName은 카카오일 경우 "KAKAO", 깃헙일 경우 "GITHUB"으로 보내주시면 됩니다.
 oauth는 현재 해당 유저 정보가 서버 DB에 있으면 로그인, 없으면 신규 회원 가입을 진행하는 로직으로 되어 있습니다.(별도 회원가입 UI 불필요)
 
 - response
