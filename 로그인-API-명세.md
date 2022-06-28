@@ -20,10 +20,14 @@ oauth는 현재 해당 유저 정보가 서버 DB에 있으면 로그인, 없으
 
 ```json
 {
-	"jwtToken": "wjfelwifjdlifwjilfjwji",
-	"jwtExpiresAt": "2022-06-28T15:55:24",
-	"refreshToken": "leijflwefjwleifjwelifjw",
-	"refreshExpiresAt": "2022-06-30T15:55:24"
+    "accessToken": {
+	"token": "wjfelwifjdlifwjilfjwji",
+	"expiresAt": "2022-06-28T15:55:24"
+    },
+    "refreshToken": {
+	"token": "leijflwefjwleifjwelifjw",
+	"expiresAt": "2022-06-30T15:55:24"
+    }
 }
 ```
 
@@ -45,8 +49,14 @@ oauth는 현재 해당 유저 정보가 서버 DB에 있으면 로그인, 없으
             
             ```json
             {
-            	"newJwtToken": "wjfelwifjdlifwjilfjwji",
-            	"jwtExpiresAt": "2022-06-29T15:55:24"
+                "accessToken": {
+	            "token": "wjfelwifjdlifwjilfjwji",
+	            "expiresAt": "2022-06-28T15:55:24"
+                },
+                "refreshToken": {
+	            "token": "leijflwefjwleifjwelifjw",
+	            "expiresAt": "2022-06-30T15:55:24"
+                }
             }
             ```
             
@@ -77,10 +87,14 @@ POST `/login`
 
 ```json
 {
-	"jwtToken": "wjfelwifjdlifwjilfjwji",
-	"jwtExpiresAt": "2022-06-28T15:55:24",
-	"refreshToken": "leijflwefjwleifjwelifjw",
-	"refreshExpiresAt": "2022-06-30T15:55:24"
+    "accessToken": {
+	"token": "wjfelwifjdlifwjilfjwji",
+	"expiresAt": "2022-06-28T15:55:24"
+    },
+    "refreshToken": {
+	"token": "leijflwefjwleifjwelifjw",
+	"expiresAt": "2022-06-30T15:55:24"
+    }
 }
 ```
 
