@@ -289,27 +289,6 @@ DELETE `/issues/{issueId}/comments/{commentId}`
 
 ```
 
-### 1-14. 이미지 업로드
-
-POST `/images`
-
-유저 프로필 이미지와 이슈 내에서 사용하는 이미지 업로드 기능입니다.
-
-- request
-    
-    > HTTP의 multipart를 이용해 form-data로 파일을 보내야 합니다. 저도 파일 업로드를 제대로 해본 적은 없어서, 공부 후에 더 자세히 말씀드릴게요! 아래는 안드로이드에서 서버에 파일 데이터를 보내는 방법에 관한 자료입니다.
-    > 
-    > - [안드로이드에서 서버에 form-data로 파일 보내기](https://gaybee.tistory.com/42)
-- response
-    
-    ```json
-    {
-    	"imageId": 12,
-    	"imageUrl": "<https://s3.ap-northeast-2.amazonaws.com/mybucket/image.jpg>"
-    }
-    
-    ```
-    
 
 ## 2. 레이블 관련 기능
 
@@ -621,20 +600,5 @@ POST `/register`
 {
 	"status": 200,
 	"message": "회원가입에 성공했습니다."
-}
-```
-
-### 4. 로그아웃
-
-POST /logout
-
-- request
-    - header의 Authorization 필드에 JWT 토큰을 담아서 요청
-- response
-
-```json
-{
-	"status": 200,
-	"message": "로그아웃에 성공했습니다."
 }
 ```
