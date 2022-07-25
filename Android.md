@@ -4,6 +4,8 @@
 
 ## 1.1. 안드로이드 스튜디오
 
+- **ktlint**를 사용한다.
+
 - 안드로이드 스튜디오의 Optimize imports 기능과 Reformat Code 기능을 이용한다.
 
 - Optimize imports (Command + Option + O) : 사용하지 않는 Class를 import하고 있는 경우 제거해준다.
